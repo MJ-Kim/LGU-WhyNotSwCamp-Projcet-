@@ -1,0 +1,1154 @@
+/* static/css/record_style.css */
+
+/* =========================
+   0) Base reset (record only)
+   ========================= */
+button, input, table, textarea {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* =========================
+   1) Layout (PC 기본)
+   - 배너 폭과 맞추려면 max-width를 nav와 동일하게 설정
+   ========================= */
+.bear-main {
+  max-width: 960px;
+  margin: 16px auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.record-wrap {
+  width: 100%;
+  max-width: 960px;       /* 배너(.bear-navbar-inner/.bear-tabs-inner)와 동일 */
+  margin: 0 auto;
+  padding: 0 16px;        /* 배너와 동일 */
+  box-sizing: border-box; /* 패딩 포함 폭 계산 안정화 */
+}
+
+/* =========================
+   2) Panel
+   ========================= */
+.panel {
+  background: #FFF;
+  border-radius: 18px;
+  margin-top: 40px;
+  padding: 18px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 4px 2px 10px;
+
+  margin-bottom: 10px;
+
+}
+
+.camera-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  flex: 0 0 auto;
+}
+
+.camera-ico {
+  width: 34px;   /* 원하는 크기 */
+  height: 34px;
+  display: block;
+}
+
+
+/* =========================
+   3) Meal time grid
+   ========================= */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.meal-item {
+  background: transparent;
+  border-radius: 14px;
+  padding: 8px 4px;
+}
+
+.meal-item.is-active {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.meal-ico {
+  width: 26px;
+  height: 26px;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.meal-txt {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================
+   4) Recent meal cards (3개)
+   ========================= */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.meal-card {
+  background: #F7D9AA;
+  border-radius: 14px;
+  padding: 10px;
+  min-height: 150px;
+}
+
+.meal-card-img {
+  height: 56px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.meal-card-text {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.55);
+  line-height: 1.3;
+
+  /* ✅ line-clamp: 표준 + vendor prefix */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* =========================
+   5) Recipe pill
+   ========================= */
+.recipe-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0;
+}
+
+.recipe-pill {
+  background: #B7D88B;
+  color: #1f2a1a;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* ✅ 선택 합계 박스 */
+.selected-summary{
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+
+  background: rgba(255, 236, 207, 0.8);
+  border: 1px solid rgba(0,0,0,0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.selected-summary-title{
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.70);
+  white-space: nowrap;
+}
+
+.selected-summary-values{
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(0,0,0,0.85);
+  text-align: right;
+}
+
+/* 모바일에서 줄바꿈 자연스럽게 */
+@media (max-width: 768px){
+  .selected-summary{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .selected-summary-values{
+    text-align: left;
+  }
+}
+
+.kcal-progress{
+  margin: 8px 0 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 236, 207, 0.8);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.kcal-progress-top{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.kcal-progress-title{
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(0,0,0,0.70);
+  white-space: nowrap;
+}
+
+.kcal-progress-text{
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(0,0,0,0.85);
+  text-align: right;
+}
+
+.kcal-progress-bar{
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.kcal-progress-fill{
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #F47900; /* 기존 primary 톤 */
+  transition: width 160ms ease;
+}
+
+/* =========================
+   6) Search row
+   ========================= */
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.search-input {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0 10px;
+  background: #FFECCF;
+}
+
+.search-btn {
+  height: 34px;
+  border-radius: 8px;
+  background: #F8B45D;
+  font-weight: 900;
+}
+
+/* =========================
+   7) Table (FINAL)
+   - 가로 스크롤 + 세로 스크롤을 wrapper에서 처리
+   - thead sticky로 UX 개선
+   ========================= */
+
+.table-wrap {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 8px;
+
+  /* ✅ 스크롤은 여기서 통합 처리 */
+  max-height: 420px;
+  overflow: auto;         /* 가로+세로 모두 허용 */
+  -webkit-overflow-scrolling: touch;
+}
+
+.food-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  min-width: 640px;
+}
+
+.food-table th,
+.food-table td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.food-table .col-check {
+  width: 70px;
+}
+.food-table td.col-check-cell {
+  width: 70px;
+  text-align: center;
+}
+
+.food-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #FFF;
+}
+
+/* 선택 row 강조는 그대로 유지 */
+.food-row.is-selected {
+  outline: 2px solid #ff8a00;
+  background: rgba(255, 138, 0, 0.12);
+}
+
+
+/* =========================
+   8) Add button
+   ========================= */
+.add-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.add-btn {
+  background: #F7D9AA;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* =========================
+   9) Bottom actions
+   ========================= */
+.bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 32px 0 40px;
+}
+
+.bottom-btn {
+  width: 92px;
+  height: 42px;
+  border-radius: 12px;
+  background: #F47900;
+  color: #fff;
+  font-weight: 900;
+}
+
+.bottom-btn.primary {
+  background: #F47900;
+}
+
+/* =========================
+   10) Responsive
+   ========================= */
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+  .record-wrap {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  .cards-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  .record-wrap {
+    padding: 0 12px;
+  }
+
+  .meal-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .cards-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .meal-card {
+    min-height: auto;
+  }
+
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .bottom-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bottom-btn {
+    width: 100%;
+  }
+}
+
+/* 페이지 전체 세로 길이 확보 */
+.bear-main {
+  min-height: calc(100vh - 160px);
+  padding-bottom: 60px;
+}
+
+@media (min-width: 1200px) {
+  .panel {
+    padding: 22px;
+  }
+}
+
+/* ===== Camera layout ===== */
+.camera-page{
+  width: 100%;
+  min-height: calc(100vh - 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 16px 28px;
+  box-sizing: border-box;
+}
+
+/* ✅ 토글 래퍼: '늘어나지 않게' 원래처럼 */
+.camera-top-toggle{
+  width: auto;                 /* ✅ 100% 금지 */
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 12px;
+}
+
+/* Toggle pill (원래대로) */
+.scan-toggle{
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.45);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.scan-toggle-btn{
+  width: 72px;
+  height: 32px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  background: transparent;
+  color: rgba(0,0,0,0.7);
+}
+
+.scan-toggle-btn.is-active{
+  background: #F8B45D;
+  color: #2b1a00;
+}
+
+/* ✅ Preview box: 모바일 중앙정렬 문제 해결 버전 */
+.camera-stage{
+  width: 100%;                 /* ✅ 부모 padding 안에서 꽉 */
+  max-width: 720px;            /* ✅ 데스크톱 제한 */
+  aspect-ratio: 4 / 3;
+  background: #bfbfbf;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;              /* ✅ 혹시 모를 중앙 */
+  box-sizing: border-box;
+}
+
+.camera-stage video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Guide box base */
+.camera-guidebox{
+  position: absolute;
+  inset: 22px;
+  border: 2px solid #ff4d4d;
+  pointer-events: none;
+  transition: none;
+}
+
+/* 안내 문구 (원래 느낌 유지) */
+.camera-desc{
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.75);
+}
+
+/* ✅ 하단 버튼: 프리뷰와 같은 폭 기준 유지 */
+.camera-bottom{
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 26px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.camera-bottom-center{
+  display: flex;
+  justify-content: center;
+}
+
+.camera-shutter{
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #f3d19a;
+  border: 6px solid rgba(255,255,255,0.7);
+  box-shadow: 0 0 0 6px rgba(244,121,0,0.18);
+}
+
+/* ✅ 모바일 미세조정: 이전 버전 간격 감각으로 */
+@media (max-width: 768px){
+  .camera-page{ padding-top: 18px; }
+
+  /* 프리뷰 위로 너무 붙지 않게 (기존과 유사) */
+  .camera-stage{ margin-top: 26px; }
+
+  /* 토글은 그대로 가운데, 크기 유지 */
+  .camera-top-toggle{ margin: 10px 0 8px; }
+
+  /* 문구/버튼 간격 조금 줄여서 모바일에서 균형 */
+  .camera-desc{ margin-top: 14px; }
+  .camera-bottom{ margin-top: 22px; }
+}
+
+/* 아주 작은 폰에서 가이드박스 inset 살짝 줄임(옵션) */
+@media (max-width: 420px){
+  .camera-guidebox{ inset: 16px; }
+}
+
+
+/* =========================
+   Scan Mode Toggle
+   ========================= */
+.scan-toggle{
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.scan-toggle-btn{
+  width: 72px;
+  height: 32px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(0,0,0,0.7);
+  text-align: center;
+  background: transparent;
+}
+
+.scan-toggle-btn.is-active{
+  background: #F8B45D; /* record에서 쓰는 오렌지 톤과 맞춤 */
+  color: #2b1a00;
+}
+
+/* 모바일에서 토글이 너무 커 보이면 살짝 줄이기 */
+@media (max-width: 768px){
+  .scan-toggle-btn{
+    height: 30px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+/* ===== OCR/Barcode Nutr Edit (Aligned & Modern) ===== */
+.nutr-edit{
+  display: grid;
+  gap: 10px;
+  
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.nutr-row{
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.nutr-row label{
+  width: 120px;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(0,0,0,0.75);
+  white-space: nowrap;
+}
+
+.nutr-row input{
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.70);
+  font-weight: 800;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  min-width: 0;
+}
+
+.nutr-row input:focus{
+  border-color: rgba(244, 121, 0, 0.7);
+  box-shadow: 0 0 0 4px rgba(244, 121, 0, 0.18);
+  background: #fff;
+}
+
+/* 에러 문구를 카드 안에서 더 자연스럽게 */
+.nutr-error{
+  margin: 8px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background: rgba(255, 89, 89, 0.10);
+  border: 1px solid rgba(255, 89, 89, 0.25);
+  color: rgba(140, 0, 0, 0.9);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* 선택된 제품 영역(바코드)도 조금 더 카드답게 */
+.selected-product{
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.40);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.product-name{
+  font-size: 16px;
+  font-weight: 1000;
+  letter-spacing: -0.2px;
+}
+
+.company-name{
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(0,0,0,0.55);
+}
+
+/* 저장 버튼: 기존 색 유지 + 인터랙션 보강 */
+.btn-save{
+  border: 0;
+  box-shadow: 0 10px 18px rgba(244, 121, 0, 0.22);
+  transition: transform .08s ease, filter .15s ease, box-shadow .15s ease;
+}
+
+.btn-save:hover{
+  filter: brightness(1.02);
+  box-shadow: 0 12px 22px rgba(244, 121, 0, 0.26);
+}
+
+.btn-save:active{
+  transform: translateY(1px);
+}
+
+/* 모바일에서는 라벨/인풋 1열로 */
+@media (max-width: 520px){
+  .nutr-row{
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+    align-items: start;
+  }
+  .nutr-row label{
+    font-size: 12px;
+  }
+}
+
+
+/* 테이블 스크롤 영역 만들기 */
+.table-wrap {
+  max-height: 420px;           /* 원하는 높이로 조정 */
+  overflow: hidden;            /* 테이블 밖으로 안 튀게 */
+}
+
+/* header 고정 느낌 + body만 스크롤 */
+.food-table thead,
+.food-table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.food-table tbody {
+  display: block;
+  max-height: 320px;           /* tbody 스크롤 높이 */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 체크박스 칼럼 폭 */
+.food-table .col-check {
+  width: 70px;
+}
+.food-table td.col-check-cell {
+  width: 70px;
+  text-align: center;
+}
+
+.selected-bar {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 138, 0, 0.10);
+  border: 1px solid rgba(255, 138, 0, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+  align-items: center;
+}
+
+.selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  font-size: 13px;
+}
+
+.selected-chip button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+.selected-bar-empty {
+  color: rgba(0,0,0,0.45);
+  font-size: 13px;
+}
+
+.selected-bar,
+.selected-summary,
+.kcal-progress,
+.search-row {
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px){
+  .panel{
+    margin-top: 20px
+  }
+
+  .bottom-actions {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .bottom-btn {
+    width: 25%;
+  }
+}
+
+/* ===== Candidate list polish ===== */
+.cand-row{
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(0,0,0,0.10);
+  transition: transform .08s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+}
+
+.cand-row:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.06);
+}
+
+.cand-title strong{
+  font-weight: 1000;
+}
+
+.cand-nutri{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(0,0,0,0.65);
+}
+
+/* ✅ 체크된 후보 강조(Chrome 최신 OK) */
+.cand-row:has(.cand-check:checked){
+  border-color: rgba(244, 121, 0, 0.55);
+  background: rgba(255, 138, 0, 0.10);
+  box-shadow: 0 12px 22px rgba(244,121,0,0.14);
+}
+
+.cand-row.is-selected{
+  border-color: rgba(244, 121, 0, 0.55);
+  background: rgba(255, 138, 0, 0.10);
+  box-shadow: 0 12px 22px rgba(244,121,0,0.14);
+}
+
+/* ===== Save button: revert to original look (2nd screenshot) ===== */
+.result-actions{
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.result-actions .btn-save{
+  width: 110px;
+  height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: #F47900;       /* ✅ 2번째 사진 느낌(연한 오렌지) */
+  color: #fff;
+  font-weight: 900;
+  box-shadow: none;          /* ✅ 그림자 제거(원래처럼) */
+  transition: none;          /* ✅ hover/active 효과 제거 */
+}
+
+.result-actions .btn-save:active{
+  transform: none;           /* ✅ 눌림 이동 제거 */
+}
+
+.result-actions .btn-save:hover{
+  filter: none;
+}
+
+/* ===== Candidate checkbox: custom & aligned ===== */
+.cand-row{
+  display: grid;
+  grid-template-columns: 26px 1fr; /* ✅ 왼쪽 체크 / 오른쪽 내용 */
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid rgba(0,0,0,0.10);
+  border-radius: 14px;
+  margin: 10px 0;
+  background: rgba(255,255,255,0.55);
+}
+
+.cand-check{
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border-radius: 6px;
+  border: 2px solid rgba(0,0,0,0.20);
+  background: rgba(255,255,255,0.75);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .08s ease;
+}
+
+.cand-check:hover{
+  box-shadow: 0 0 0 4px rgba(244, 121, 0, 0.12);
+}
+
+.cand-check:checked{
+  border-color: rgba(244, 121, 0, 0.75);
+  background: rgba(244, 121, 0, 0.95);
+}
+
+.cand-check:checked::after{
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg);
+  margin-top: -1px;
+}
+
+.cand-body{
+  min-width: 0;
+}
+
+.cand-title strong{
+  font-weight: 1000;
+}
+
+.cand-meta{
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+/* 선택 강조(이미 JS로 is-selected 토글 넣어둔 상태) */
+.cand-row.is-selected{
+  border-color: rgba(244, 121, 0, 0.55);
+  background: rgba(255, 138, 0, 0.10);
+  box-shadow: 0 12px 22px rgba(244,121,0,0.14);
+}
+
+/* ===== Remove empty white oval (preview) ===== */
+.result-preview{
+  min-height: 0;
+}
+
+.result-preview:empty{
+  display: none;
+}
+
+/* 이미지 없는 preview도 숨김(자식 img가 없을 때) */
+.result-preview:not(:has(img)){
+  display: none !important;
+}
+/* barcode 패널 안에 nutrition input이 섞여 나오면 숨김 */
+
+#result-barcode #nutrition-name-input{
+  display: none !important;
+}
+
+/* ===== Result page width = navbar/record-wrap width ===== */
+.result-page{
+  width: 100%;
+  max-width: 960px;   /* ✅ record-wrap과 동일 */
+  margin: 16px auto;
+  padding: 0 16px;    /* ✅ record-wrap과 동일 */
+  box-sizing: border-box;
+}
+
+/* =========================
+   ✅ Mobile: Fit table into screen (no big min-width)
+   ========================= */
+
+@media (max-width: 480px) {
+  .table-wrap{
+    padding: 6px;          /* 모바일에서 여백 줄이기 */
+    max-height: 320px;     /* 버튼 영역 확보 */
+    overflow-x: auto;
+    overflow-y: auto;
+    min-width: 0;          /* ✅ flex/grid 안에서 스크롤 막힘 방지 */
+  }
+
+  .food-table{
+    width: 100%;
+    min-width: 0 !important;     /* ✅ 기존 min-width 640px/520px 강제 무력화 */
+    table-layout: fixed;         /* ✅ 컬럼 폭 압축의 핵심 */
+    font-size: 10.5px;
+  }
+
+  .food-table th,
+  .food-table td{
+    padding: 6px 4px;
+    overflow: hidden;            /* ✅ fixed 레이아웃에서 넘침 방지 */
+    text-overflow: ellipsis;     /* ✅ 너무 긴 값은 ... */
+  }
+
+  /* ✅ 1열(선택) 폭 더 줄이기 */
+  .food-table th:nth-child(1),
+  .food-table td:nth-child(1){
+    width: 46px;
+  }
+
+  /* ✅ 2열(제품명)만 줄바꿈 허용(가로폭 줄이는 핵심) */
+  .food-table th:nth-child(2),
+  .food-table td:nth-child(2){
+    width: 44%;
+    white-space: normal;         /* ✅ 줄바꿈 */
+    overflow-wrap: anywhere;     /* 긴 영문/숫자도 줄바꿈 */
+    word-break: keep-all;        /* 한국어 자연스럽게 */
+    text-align: left;
+  }
+
+  /* ✅ 3열(칼로리) */
+  .food-table th:nth-child(3),
+  .food-table td:nth-child(3){
+    width: 18%;
+    white-space: nowrap;
+  }
+
+  /* ✅ 4열(탄수화물) */
+  .food-table th:nth-child(4),
+  .food-table td:nth-child(4){
+    width: 18%;
+    white-space: nowrap;
+  }
+
+  /* ✅ 나머지 열이 더 있다면, 기본적으로는 줄이지 말고(폭 부족하면 ... 처리) */
+  .food-table th:nth-child(n+5),
+  .food-table td:nth-child(n+5){
+    width: 20%;
+    white-space: nowrap;
+  }
+
+  /* 체크박스/라디오 자체가 너무 커서 폭을 먹는 경우 대비(있으면 적용됨) */
+  .food-table input[type="checkbox"],
+  .food-table input[type="radio"]{
+    transform: scale(0.9);
+  }
+}
+
+/* 더 작은 폰(예: 360px 이하)에서 추가로 압축 */
+@media (max-width: 360px) {
+  .food-table{ font-size: 10px; }
+  .food-table th, .food-table td{ padding: 5px 3px; }
+
+  .food-table th:nth-child(1),
+  .food-table td:nth-child(1){ width: 42px; }
+
+  .food-table th:nth-child(2),
+  .food-table td:nth-child(2){ width: 46%; }
+}
+
+/* =========================
+   ✅ scan_result.html alignment FORCE FIX
+   - 원인: result-panel이 align-items:center거나
+           label이 text-align:center인 경우를 강제 교정
+   ========================= */
+
+/* 1) 페이지 좌우 기준선: 여기만 믿고 간다 */
+.result-page{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* 2) result-panel이 flex center면 전부 깨짐 → stretch로 강제 */
+.result-page .result-panel{
+  width: 100%;           /* ✅ flex 자체를 끊어버림(가장 확실) */
+}
+
+/* 만약 result-panel이 꼭 flex여야 한다면(다른 요소 때문에) 아래로 대체:
+.result-page .result-panel{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;     ✅ 핵심
+}
+*/
+
+/* 3) 체크박스 카드/선택영역/폼/버튼: 동일 폭/기준선 */
+.result-page .selected-product,
+.result-page #candidate-list,
+.result-page .nutr-edit,
+.result-page .result-actions{
+  width: 100% !important;
+  max-width: none !important;          /* ✅ 가운데로 모이는 원인 제거 */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;          /* ✅ result-page padding과 기준선 통일 */
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 4) nutr-row 기본 정렬 */
+.result-page .nutr-edit .nutr-row{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px;
+  margin: 14px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 5) label이 가운데로 가는 걸 강제 차단 */
+.result-page .nutr-edit .nutr-row label{
+  text-align: left !important;         /* ✅ 핵심 */
+  align-self: flex-start !important;   /* ✅ flex 환경에서도 왼쪽 */
+  margin: 0 !important;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(0,0,0,0.75);
+}
+
+/* 6) input 폭 강제 통일 */
+.result-page .nutr-edit .nutr-row input{
+  width: 100% !important;              /* ✅ 핵심 */
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 0 14px;
+  background: #fff;
+  box-sizing: border-box !important;
+}
+
+/* 7) 저장 버튼 정렬: 체크박스 카드와 같은 기준선 안에서 */
+.result-page .result-actions{
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+/* 모바일: 저장 버튼 full-width (원치 않으면 이 블록 삭제) */
+@media (max-width: 480px){
+  .result-page .result-actions{
+    justify-content: stretch;
+  }
+  .result-page .result-actions .btn-save{
+    width: 100%;
+    height: 44px;
+    border-radius: 14px;
+    font-weight: 900;
+  }
+}

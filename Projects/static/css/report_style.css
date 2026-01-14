@@ -1,0 +1,724 @@
+/* ─────────────────────────────
+   3줄: 리포트 페이지 전용 (일일 / 주간)
+   ───────────────────────────── */
+/* 기본 상태 */
+.report-tabs-bar .report-tab-text {
+    color: #3C3C43;            /* 기본 글자색 */
+}
+
+/* 방문한 링크 */
+.report-tabs-bar .report-tab-text:visited {
+    color: #3C3C43;
+}
+
+/* hover / focus */
+.report-tabs-bar .report-tab-text:hover,
+.report-tabs-bar .report-tab-text:focus {
+    color: #FFB845;            /* ✅ 원하는 hover 색 */
+    filter: none;              /* 기존 brightness 효과 제거 */
+}
+
+/* 전체 바 (배경만 담당) */
+.report-tabs-bar {
+    width: 100%;
+    background-color: #FFF9F0;
+    padding: 4px 0 16px;
+    box-sizing: border-box;
+}
+
+/* 1줄과 같은 폭/좌우 여백을 갖는 내부 컨테이너 */
+.report-tabs-inner {
+    max-width: 960px;      /* 1줄과 동일 */
+    margin: 0 auto;
+    display: flex;
+    box-sizing: border-box;
+}
+
+/* 각 칸: 화면폭 기준 4등분 (동일한 너비) */
+.report-tab-box {
+    flex: 1 1 0;                      /* 🔸수정: 모든 칸을 균등 분배 */
+    display: flex;
+    justify-content: center;          /* 내부 버튼 중앙 정렬 */
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.report-tab-box + .report-tab-box {
+    margin-left: 5.85%;
+}
+
+/* 둥근 사각형 버튼 (pill) */
+.report-tab-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;                      /* 각 칸 안에서 가로를 꽉 채움 */
+    padding: 8px 0;                  /* 위아래 여백만 */
+    border-radius: 100px;             /* 모서리 반경 100 */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background-color: #FFF9F0;        /* 기본 버튼 색 */
+    border-style:solid;
+    border-width:4px;
+    border-color: #FFE2B6;
+    color: #3C3C43;                   /* 기본 글자색 */
+}
+
+/* 활성 탭(리포트) 전용 스타일 */
+.report-tab-box.active .report-tab-text {
+    background-color: #FFE2B6;        /* 주황색 */
+}
+
+/* 호버 효과 (선택) */
+.report-tab-text:hover {
+    filter: brightness(0.97);
+}
+
+/* ─────────────────────────────
+   Datepicker Input
+   ───────────────────────────── */
+.report-datepicker {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  gap: 8px;
+
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 8px 25px 8px 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  cursor: pointer;
+  user-select: none;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.report-datepicker-icon{
+  font-size: 14px;
+}
+
+.report-datepicker-text{
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.report-datepicker-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.report-datepicker input.form-control {
+  width: 150px;
+  background-color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.75rem;
+  color: #3C3C43;
+}
+
+/* ─────────────────────────────
+   Datepicker Calendar
+   ───────────────────────────── */
+.datepicker{
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 8px;
+}
+
+/* 말풍선 삼각형 제거 */
+.datepicker-dropdown::before,
+.datepicker-dropdown::after {
+  display: none !important;
+}
+
+.datepicker-dropdown .datepicker-days td:hover,
+.datepicker-dropdown .datepicker-months span:hover,
+.datepicker-dropdown .datepicker-years span:hover,
+.datepicker-dropdown th:hover {
+  background-color: #FFE2B6 !important;
+}
+
+/* month/year - 현재 포커스 */
+.datepicker-dropdown .datepicker-months span.month.focused,
+.datepicker-dropdown .datepicker-years span.year.focused {
+  background-color: #FFD17C !important;
+}
+
+/* ─────────────────────────────
+   공통 카드 스타일
+   ───────────────────────────── */
+.summary-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 18px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 20px;   /* 카드 간 간격 */
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* 마지막 카드 여백 */
+.summary-card.mood-card {
+  margin-bottom: 100px;
+}
+
+/* 카드 제목 */
+.summary-title {
+  padding: 10px 12px;
+}
+
+.summary-title span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+  margin-bottom: 20px;   /* 카드 간 간격 */
+}
+
+.card-empty span {
+  color: #6f6f6f;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────
+   Feedback 카드
+   ───────────────────────────── */
+.feedback-card {
+  background-color: #fff9f0;
+  margin: 10px;
+  padding: 20px;
+  border-radius: 18px;
+
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.feedback-ico {
+  width: 130px;
+  object-fit: contain;
+}
+
+.feedback-text {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  padding-right: 30px;
+}
+
+/* ─────────────────────────────
+   Nutrition 카드
+   ───────────────────────────── */
+/* 영양소 카드 헤더 */
+.nutrition-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+/* 영양소 제목 */
+.nutrition-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nut-sum-type-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+/* 버튼 기본 상태 (선택 안 됨) */
+.toggle-btn {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: #6f6f6f;            /*  회색 */
+  cursor: pointer;
+}
+
+/* 선택된 버튼 */
+.toggle-btn.active {
+  font-weight: 700;
+  color: black;
+}
+
+/* | 구분자 */
+.nut-sum-type-toggle .divider {
+  font-size: 14px;
+}
+
+/* 콘텐츠 기본 상태 */
+.summary-content {
+  display: block;
+  margin-top: 12px
+}
+
+.detail-content {
+  display: none;
+}
+
+.nut-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 6px;
+  padding: 12px 30px;
+}
+
+.nut-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nut-text {
+  font-size: 14px;
+  text-align: right;
+  color: #3C3C43;
+}
+
+.nut-bar {
+  grid-column: 1 / -1;
+  height: 14px;
+  background: #FFFFFF;
+  border-radius: 999px;
+  border: 2px solid rgba(244, 121, 0, 0.35);
+  overflow: hidden;
+}
+
+/* 실제 그래프 */
+.nut-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* DETAIL GRID */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  padding: 24px 20px;
+}
+
+/* LEFT */
+.detail-left {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #FFB845;
+  padding-right: 80px;
+}
+
+/* 식사 선택 영역 */
+.meal-toggle {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 20px;
+}
+
+/* 기본 이미지 */
+.meal-btn {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  opacity: 0.4;          /* 선택 안 됨 */
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* 선택된 식사 */
+.meal-btn.active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* 메뉴 영역 전체 */
+.meal-menu {
+  margin-top: 40px;
+  text-align: left;
+  padding-left: 40px;
+}
+
+/* "메뉴" 타이틀 */
+.meal-menu-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* 실제 메뉴명 */
+.meal-menu-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* RIGHT */
+.detail-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-left: 25px;
+}
+
+/* 도넛 차트 영역 */
+.meal-donut-wrap {
+  width: 180px;
+  height: 180px;
+}
+
+.meal-donut-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ─────────────────────────────
+   Mood 카드
+   ───────────────────────────── */
+#daily-mood-card[data-has-data="1"] #weekly-mood-empty {
+  display: none !important;
+}
+
+#daily-mood-card[data-has-data="0"] #daily-mood-chart-wrap {
+  display: none !important;
+}
+
+/* Mood Card - LEFT  */
+.mood-left {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #FFB845;
+  padding-right: 40px;
+}
+
+.mood_img {
+  width: 150px;
+  height: 150px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: -8px auto 4px;
+}
+
+.mood_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mood_text {
+  text-align: center;
+
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Mood Card - RIGHT  */
+.mood-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-left: 25px;
+}
+
+/* 도넛 차트 영역 */
+.mood-donut-wrap {
+  width: 180px;
+  height: 180px;
+}
+
+.mood-donut-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ─────────────────────────────
+   주간 리포트
+   ───────────────────────────── */
+
+/* 주간 영양소 */
+.nut-type-toggle{
+  display: flex;
+  gap: 12px;
+}
+
+.nut-type-toggle .divider{
+  font-size: 14px;
+}
+
+.weekly-chart {
+  width: 100%;
+  height: 300px;
+  margin-top: 5px;
+  padding: 40px 50px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 18px;
+}
+
+/* 주간 감정 카드 헤더 */
+.mood-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+/* 주간 감정 제목 */
+.mood-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mood-legend {
+  display: flex;
+  gap: 20px;
+}
+
+.legend-title {
+  font-size: 14px;
+  margin-right: -5px;
+}
+
+.legend-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 50px;   /* 선+점 들어갈 공간 */
+  padding-right: 10px;
+  font-size: 14px;
+}
+
+/* 공통 선 */
+.legend-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 36px;
+  border-top-width: 3px;
+  border-top-style: solid;
+  transform: translateY(-50%);
+}
+
+.legend-item::after {
+  content: "";
+  position: absolute;
+  left: 14px;              /* 선 중앙 */
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: currentColor;
+  transform: translateY(-50%);
+}
+
+/* 저번 주: 진한 주황 실선 */
+.legend-this-week::before {
+  border-top-style: solid;
+  border-top-color: #FC9027;
+}
+
+.legend-this-week::after {
+  color: #FC9027;
+}
+
+/* 2주 전: 옅은 주황 점선 */
+.legend-prev-week::before {
+  border-top-style: dashed;
+  border-top-color: #FFD17C;
+}
+
+.legend-prev-week::after {
+  color: #FFD17C;
+}
+
+/* ===============================
+   기분 카드: 데이터 없을 때
+   =============================== */
+
+/* 기본적으로 그래프 박스 숨김 */
+#weekly-mood-card .weekly-chart {
+  display: none;
+}
+
+/* has_data = 1 일 때만 그래프 박스 표시 */
+#weekly-mood-card[data-has-data="1"] .weekly-chart {
+  display: block;
+}
+
+/* ===============================
+   모바일 사이즈
+   =============================== */
+@media (max-width: 480px) {
+  .report-tab-text {
+    height: 35px;
+  }
+
+  .report-tab-text {
+    padding: 7px 0;                  /* 위아래 여백만 */
+    font-size: 0.85rem;
+  }
+
+  .summary-card {
+    padding: 6px 12px;
+  }
+
+  /* Feedback 카드: 구조 유지 */
+  .feedback-card {
+    grid-template-columns: 1fr 3fr;  /* 이미지 1, 텍스트 3 */
+    gap: 12px;
+    padding: 14px;
+    margin: 8px;
+  }
+
+  .feedback-ico {
+    width: 60px;         /* 실제 이미지 크기는 따로 제어 */
+    justify-self: center;
+  }
+
+  .feedback-text {
+    font-size: 13px;
+    line-height: 1.5;
+    padding-right: 0;
+  }
+
+  .card-empty span {
+    font-size: 13px;
+  }
+
+  /* 영양소-자세히*/
+  .detail-grid {
+    grid-template-columns: 1fr;
+    padding: 16px 10px;
+  }
+
+  .detail-left {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid #FFB845;
+    padding-bottom: 20px;
+  }
+
+  .detail-right {
+    padding-left: 0;
+    margin-top: 20px;
+  }
+
+   .meal-toggle {
+    padding-left: 0;
+  }
+
+  .meal-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .meal-menu {
+    padding-left: 0;
+    margin-top: 24px;
+  }
+
+  .meal-menu-title {
+    font-size: 15px;
+  }
+
+  .meal-menu-text {
+    font-size: 13px;
+  }
+
+  .meal-donut-wrap,
+  .mood-donut-wrap {
+    width: 140px;
+    height: 140px;
+  }
+
+  /* 기분 */
+  .mood-left {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid #FFB845;
+    padding-bottom: 20px;
+  }
+
+  .mood-right {
+    padding-left: 0;
+    margin-top: 20px;
+  }
+
+  .mood_img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .mood_text {
+    font-size: 14px;
+  }
+
+  /* 주간 그래프 공통 */
+  .weekly-chart {
+    padding: 16px 12px;   /* ⬅ 좌우/상하 여백 축소 */
+    height: 220px;        /* ⬅ 그래프 높이 축소 */
+    margin-top: 4px;
+  }
+
+  .nut-type-toggle{
+    gap: 6px;
+  }
+
+ .nut-type-toggle .divider{
+    font-size: 10px;
+ }
+  .toggle-btn {
+    font-size: 11px;
+  }
+
+  .mood-legend {
+    gap: 6px;
+  }
+
+  .legend-title {
+    font-size: 11px;
+    margin-right: 0px;
+  }
+
+  .legend-item {
+    font-size: 11px;
+    padding-left: 30px;
+  }
+
+  .legend-item::before {
+    width: 20px;          /* 선 길이 ↓ */
+    border-top-width: 2px;/* 선 두께 ↓ */
+  }
+
+  .legend-item::after {
+    width: 7px;           /* 점 크기 ↓ */
+    height: 7px;
+    left: 8px;            /* 선 중앙 보정 */
+  }
+}
